@@ -1,94 +1,265 @@
 # PayFlow – Smart Payroll & HR Analytics Platform
 
-A portfolio project built with Python, Streamlit, MySQL, Pandas and Plotly. It demonstrates employee record management, attendance tracking, illustrative payroll calculations, HR analytics and CSV data validation.
+**A Data-Driven Payroll and Human Resource Management Dashboard built with Python, Streamlit, MySQL, and Plotly.**
 
-> **Important:** This is an educational portfolio demonstration, not production payroll software or legal/tax advice. It does not implement statutory Indian payroll rules, tax calculations, bank transfers or production-grade access controls. Use fictional data only.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-red?logo=streamlit)](https://payflow-analytics.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)](https://streamlit.io/)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql)](https://www.mysql.com/)
+[![Status](https://img.shields.io/badge/Status-Deployed-success)](https://payflow-analytics.streamlit.app/)
 
-## Features
+## Live Application
 
-- Dashboard with active employee, department and payroll KPIs
-- Employee search and employee creation
-- Attendance recording with duplicate-date protection
-- Draft payroll calculations with attendance prorating
-- Duplicate payroll-period prevention through a database unique key
-- Department-level workforce and salary analytics
-- CSV validation for required columns, duplicate employee codes, email format and joining dates
-- Downloadable validation error report
-- Unit tests for payroll calculations
+**Explore PayFlow:** https://payflow-analytics.streamlit.app/
 
-## Requirements
+*Note: This is a portfolio demonstration using fictional employee data. It is not intended for production payroll processing.*
 
-- Python 3.10+
-- MySQL Server 8.0+
-- Optional: MySQL Workbench
+---
 
-## Setup – Windows PowerShell
+## Overview
 
-1. Create and activate a virtual environment:
+PayFlow is a Smart Payroll and HR Analytics Platform designed to simplify employee data management, attendance tracking, payroll operations, and HR reporting through a centralized dashboard.
 
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+The application combines Python-based business logic with a MySQL relational database and interactive visualizations to demonstrate how HR operations can be managed using data-driven workflows.
+
+It focuses on practical business processes such as employee record management, attendance monitoring, payroll calculations, and workforce analytics.
+
+## Key Features
+
+### 1. HR Dashboard
+- Centralized overview of HR operations.
+- Employee and payroll summaries.
+- Interactive charts and visual insights.
+- Quick access to important workforce information.
+
+### 2. Employee Management
+- View and manage employee records.
+- Organize employee information by department.
+- Retrieve employee details from the MySQL database.
+
+### 3. Attendance Management
+- Track employee attendance records.
+- Monitor attendance patterns.
+- Analyze workforce attendance information.
+
+### 4. Payroll Management
+- Calculate payroll based on stored salary information.
+- View payroll records by employee and pay period.
+- Maintain payroll information in MySQL.
+- Prevent duplicate payroll entries for the same employee and pay period.
+
+### 5. HR Analytics
+- Analyze employee and department information.
+- Explore attendance and payroll trends.
+- Generate interactive visualizations using Plotly.
+
+### 6. Data Validation
+- Upload CSV files for validation.
+- Identify missing or invalid data.
+- Support more reliable data handling.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic |
+| Streamlit | Interactive web application |
+| MySQL | Relational database management |
+| Pandas | Data processing and analysis |
+| Plotly | Interactive charts and visualizations |
+| mysql-connector-python | MySQL connectivity |
+| python-dotenv | Environment variable management |
+
+## Architecture
+
+```text
+              User
+               |
+               v
+       Streamlit Interface
+               |
+               v
+       Python Application
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+   Employees Attendance Payroll
+       |       |        |
+       +-------+--------+
+               |
+               v
+        MySQL Database
+               |
+               v
+       HR Analytics
+               |
+               v
+       Plotly Visualizations
 ```
 
-2. Install packages:
+## Database Design
+
+PayFlow uses a relational MySQL database named `payflow_db`.
+
+The database contains the following tables:
+
+| Table | Purpose |
+|---|---|
+| departments | Department information |
+| employees | Employee records |
+| salary_structure | Employee salary details |
+| attendance | Attendance records |
+| payroll | Payroll transactions |
+| deductions | Payroll deduction details |
+| audit_logs | Activity tracking records |
+
+## Project Structure
+
+```text
+PayFlow/
+│
+├── database/
+│   ├── connection.py
+│   ├── schema.sql
+│   ├── seed_data.sql
+│   └── ca.pem
+│
+├── modules/
+│   ├── analytics.py
+│   ├── attendance.py
+│   ├── dashboard.py
+│   ├── db_utils.py
+│   ├── employees.py
+│   ├── payroll.py
+│   └── validation.py
+│
+├── tests/
+├── utils/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- MySQL Server
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yasaswitaraja/PayFlow.git
+cd PayFlow
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
 
 ```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-3. Create the database and tables. In MySQL Workbench, open and execute `database/schema.sql`, then execute `database/seed_data.sql`.
+### 4. Configure Database Credentials
 
-Alternatively, from a terminal with the MySQL client installed:
+Create a `.env` file in the project root:
 
-```powershell
-mysql -u root -p < database/schema.sql
-mysql -u root -p < database/seed_data.sql
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=payflow_db
 ```
 
-4. Create your local environment file:
+Replace the values with your local MySQL configuration.
 
-```powershell
-Copy-Item .env.example .env
+### 5. Initialize the Database
+
+Create the database and execute the SQL scripts:
+
+```sql
+CREATE DATABASE payflow_db;
 ```
 
-Edit `.env` and enter your MySQL username and password. Never commit `.env` to GitHub.
+Run the provided `database/schema.sql` and `database/seed_data.sql` scripts using MySQL Workbench or the MySQL command line.
 
-5. Start the application:
+### 6. Run the Application
 
-```powershell
+```bash
 streamlit run app.py
 ```
 
-## Run tests
+The application will be available at:
 
-```powershell
-pytest -q
+```text
+http://localhost:8501
 ```
 
-## Sample CSV
+## Cloud Deployment
 
-A sample import file is provided at `utils/sample_employees.csv`. The department names must already exist in the database.
+The application is deployed using:
 
-## Suggested demo flow
+- **Streamlit Community Cloud** – Application hosting.
+- **Aiven MySQL** – Cloud database hosting.
+- **GitHub** – Source code management and version control.
 
-1. Open Dashboard and review the seeded employees.
-2. Add a fictional employee.
-3. Record attendance for that employee.
-4. Create a draft payroll entry.
-5. Explore HR Analytics.
-6. Upload the sample CSV in Data Validation.
+Database credentials are configured through Streamlit Cloud Secrets rather than committed to the repository.
 
-## Suggested future enhancements
+## Learning Outcomes
 
-- Employee editing and deactivation
-- Payroll approval workflow and role-based access
-- Audit trail UI
-- Reconciliation reports
-- More robust all-or-nothing CSV imports
-- Configurable statutory payroll components
-- Secure deployment using managed secrets and a hosted database
+This project demonstrates practical experience with:
 
-## Interview explanation
+- Building interactive business applications using Python.
+- Designing and working with relational databases.
+- Writing SQL queries and managing structured data.
+- Implementing payroll-related business logic.
+- Performing data validation and analysis.
+- Creating interactive HR dashboards.
+- Managing environment-based configuration.
+- Deploying applications with cloud database connectivity.
 
-"I built PayFlow, a payroll and HR analytics application using Python, Streamlit and MySQL. It manages employee records, attendance, draft payroll calculations and workforce reports. I also implemented CSV validation to detect duplicate and incomplete employee records before migration. This helped me practice SQL joins, aggregation, pattern matching, data validation and business-process testing."
+## Future Enhancements
+
+- Role-based authentication and authorization.
+- Employee self-service portal.
+- Automated payslip generation.
+- Advanced payroll reporting.
+- Leave management and approval workflows.
+- Enhanced audit tracking.
+
+## Important Disclaimer
+
+PayFlow is an educational portfolio project that uses fictional employee data. Payroll calculations are intended for demonstration purposes only and do not implement all statutory, tax, compliance, or regulatory requirements. It should not be used to process real employee payroll or sensitive personal information.
+
+## Author
+
+**R. Yasaswita**
+
+B.Tech – Artificial Intelligence & Data Science
+
+- GitHub: https://github.com/yasaswitaraja
+- LinkedIn: https://linkedin.com/in/yasaswita-raja/
+
+---
+
+*Built to demonstrate the practical application of software development, database management, business workflows, and HR analytics.*
