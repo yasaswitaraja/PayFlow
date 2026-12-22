@@ -30,7 +30,7 @@ It focuses on practical business processes such as employee record management, a
 - Centralized overview of HR operations.
 - Employee and payroll summaries.
 - Interactive charts and visual insights.
-- Quick access to important workforce information.
+- Quick access to important workforce information. 
 
 ### 2. Employee Management
 - View and manage employee records.
