@@ -7,7 +7,7 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)](https://streamlit.io/)
 [![MySQL](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql)](https://www.mysql.com/)
 [![Status](https://img.shields.io/badge/Status-Deployed-success)](https://payflow-analytics.streamlit.app/)
-
+ 
 ## Live Application
 
 **Explore PayFlow:** https://payflow-analytics.streamlit.app/
