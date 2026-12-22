@@ -23,7 +23,7 @@ PayFlow is a Smart Payroll and HR Analytics Platform designed to simplify employ
 The application combines Python-based business logic with a MySQL relational database and interactive visualizations to demonstrate how HR operations can be managed using data-driven workflows.
 
 It focuses on practical business processes such as employee record management, attendance monitoring, payroll calculations, and workforce analytics.
-
+ 
 ## Key Features
 
 ### 1. HR Dashboard
