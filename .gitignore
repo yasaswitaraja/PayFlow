@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.streamlit/secrets.toml
+.DS_Store
+
+# Database backups
+*.sql
+
+# Virtual environment
+.venv/
+
+# Keep database setup scripts
+!database/schema.sql
+!database/seed_data.sql
