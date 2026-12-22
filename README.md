@@ -108,7 +108,7 @@ The database contains the following tables:
 
 | Table | Purpose |
 |---|---|
-| departments | Department information |
+| departments | Department information | 
 | employees | Employee records |
 | salary_structure | Employee salary details |
 | attendance | Attendance records |
